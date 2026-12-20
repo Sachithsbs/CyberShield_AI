@@ -1,0 +1,15 @@
+EventID,Category,Action,ATTACK_Technique,ATTACK_Tactic,RiskScore,ATTACK_Technique_Name,ATTACK_Tactic_Validated
+4688,Process,Process_Create,T1059,Execution,0.6,Command and Scripting Interpreter,True
+4689,Process,Process_Terminate,T1059,Execution,0.5,Command and Scripting Interpreter,True
+4624,Auth,Logon_Success,,Credential Access,0.2,,
+4625,Auth,Logon_Failure,T1110,Credential Access,0.9,Brute Force,True
+4634,Auth,Logoff,,Credential Access,0.2,,
+4672,Privilege,Admin_Login,T1078,Privilege Escalation,0.85,Valid Accounts,True
+4720,Account,User_Create,T1136,Persistence,0.8,Create Account,True
+4726,Account,User_Delete,T1070,Defense Evasion,0.7,Indicator Removal,True
+7045,System,Service_Install,T1543,Persistence,0.95,Create or Modify System Process,True
+1102,Defense,Log_Cleared,T1070,Defense Evasion,1.0,Indicator Removal,True
+4698,Task,Scheduled_Task_Create,T1053,Persistence,0.9,Scheduled Task/Job,True
+4719,Policy,Audit_Policy_Change,T1562,Defense Evasion,0.85,Impair Defenses,True
+5140,Network,Share_Access,,Lateral Movement,0.5,,
+5156,Network,Connection_Allowed,,Command and Control,0.4,,

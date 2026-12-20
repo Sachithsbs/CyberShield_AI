@@ -1,0 +1,6 @@
+{
+  "generated_at_utc": "2026-04-22T17:24:58.703841+00:00",
+  "source": "https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json",
+  "tactics_count": 14,
+  "techniques_count": 250
+}

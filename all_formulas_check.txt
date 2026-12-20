@@ -1,0 +1,51 @@
+P[28]: A. Telemetry Modality and Canonical Schema Harmonization
+P[29]: Unlike network-layer datasets (e.g., CIC-IDS-2017) that record packet statistics, our framework prioritizes host authentication telemetry conforming to the Mordor Project security schema [11]. For every incoming security event e_t, the ingestion module extracts a canonical feature vector:
+P[30]: v_t = [ v_t,1 , v_t,2 , v_t,3 ]ᵀ = [ Event ID , IsRemote , LogonType ]ᵀ ∈ ℝ³	(1)
+P[31]: where v_t,1 ∈ ℕ denotes the Windows Security Event identifier, v_t,2 ∈ {0, 1} indicates the presence of a non-loopback external IP address, and v_t,3 ∈ ℕ₀ represents the Windows logon type enumeration (2 = Interactive, 3 = Network, 10 = Remote Interactive).
+P[32]: To prevent Event IDs (ranging from 1102 to 7045) from dominating gradient updates, v_t,1 is centered and scaled:
+P[33]: v′_t,1 = ( v_t,1 − 4600 ) / 1000	(2)
+P[34]: The complete vector is then standardized:
+P[35]: x_t = V⁻¹ ( v′_t − μ )	(3)
+P[36]: where μ ∈ ℝ³ and V ∈ ℝ³ˣ³ represent the training corpus mean and diagonal standard deviation matrix, respectively.
+P[37]: B. Temporal Windowing and Boundary Sequence Padding
+P[38]: Events are buffered into fixed temporal sequence windows of length L = 10:
+P[39]: X_t = [ x_t−L+1  x_t−L+2  …  x_t ]ᵀ ∈ ℝ^(L×D)	(4)
+P[40]: When an uploaded telemetry file contains fewer than 10 events (N < L), deep sequence models fail due to tensor dimension mismatch. CyberShield AI applies Boundary Sequence Padding:
+P[41]: X_padded = Concat( X_raw , x_terminal , … , x_terminal )
+P[42]: ⏟(L − N replications)	(5)
+P[43]: This ensures single-event critical alerts (such as isolated log-clearance actions) are immediately executable across the deep learning core.
+P[45]: Fig. 2. Illustration of temporal sliding window generation (L=10) and boundary sequence padding for sub-window events (N < 10).
+P[46]: C. Severity Assignment Justification Matrix
+P[47]: Severity ratings are deterministically linked to observable feature configurations and threat impacts, as specified in Table I.
+P[48]: TABLE I. THREAT SEVERITY ASSIGNMENT JUSTIFICATION MATRIX
+P[50]: D. Supervised Spatial-Temporal Classification (CNN-LSTM / BiLSTM)
+P[51]: For high-dimensional inputs (D ≥ 4), the network employs 1D convolutional layers (Conv1D) with max-pooling (MaxPool1D) to extract spatial patterns. For compact host logs (D < 4), convolutions are bypassed to prevent spatial collapse. The tensor enters a 2-layer LSTM or Bidirectional LSTM (BiLSTM):
+P[52]: h_s = LSTM( x_s , h_s−1 )	(6)
+P[53]: For BiLSTM, forward and backward representations are fused:
+P[54]: h_s^bi = [ →h_s ; ←h_s ] ∈ ℝ^(2·d_hidden)	(7)
+P[55]: The terminal state h_L is mapped through dense layers with dropout (p=0.3) and softmax activation to yield class posterior probabilities:
+P[56]: P(y_t = c | X_t) = exp(z_t,c) / Σ_{j=0}^{C−1} exp(z_t,j),  c ∈ {0, …, C−1}	(8)
+P[57]: The supervised model minimizes categorical cross-entropy loss:
+P[58]: L_supervised = −(1/B) Σ_{i=1}^{B} Σ_{c=0}^{C−1} y_i,c log P(y_i = c | X_i)	(9)
+P[59]: E. Unsupervised Anomaly Autoencoder
+P[60]: The unsupervised branch compresses nominal sequences x_flat ∈ ℝ^(L·D) into a latent representation z_latent ∈ ℝ³² via an encoder, reconstructing x̂_flat via a symmetric decoder using LeakyReLU activations (α = 0.1). It is optimized using mean squared error on benign data:
+P[61]: L_unsupervised = (1/(B·L·D)) Σ_{i=1}^{B} ‖x_flat,i − x̂_flat,i‖²₂	(10)
+P[62]: During inference, sample reconstruction error is computed:
+P[63]: e_recon(X_t) = (1/(L·D)) Σ_{l=1}^{L} Σ_{d=1}^{D} (X_t,l,d − X̂_t,l,d)²	(11)
+P[64]: An anomaly flag is triggered when error exceeds the empirical threshold τ = 2.50:
+P[65]: I_anomaly = 1, if e_recon(X_t) > τ
+P[66]: 0, otherwise	(12)
+P[67]: F. Decision Fusion and Deterministic Overrides
+P[68]: The fusion engine synthesizes predictions using three rules:
+P[69]: 1. Deterministic Overrides: High-risk indicators override neural outputs:
+P[70]: c*_t = 4,  if v_t,1 = 1102  (Log Clearance ⇒ Defense Evasion)
+P[71]: 7,  if v_t,2 = 1  (Remote IP ⇒ Remote Access Attack)
+P[72]: argmax_c P(y_t = c | X_t),  otherwise	(13)
+P[73]: 2. Confidence Score Calibration:
+P[74]: σ_calibrated = 0.998,  if deterministic override active
+P[75]: min(0.99, (e_recon − τ)/10.0 + 0.90),  if anomaly active (c*_t = 0 ∧ I_anomaly = 1)
+P[76]: max_c P(y_t = c | X_t),  otherwise	(14)
+P[77]: 3. Benign Contextual Guardrail:
+P[78]: Final Status = Safe,  if c*_t = 0 ∧ v_t,1 = 4624 ∧ v_t,2 = 0
+P[79]: Alert,  otherwise	(15)
+P[80]: IV. EXPERIMENTS AND RESULTS

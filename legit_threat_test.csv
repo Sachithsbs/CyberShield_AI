@@ -1,0 +1,4 @@
+Event ID,IpAddress,LogonType,Description
+4624,192.168.2.21,10,Remote logon detected from external IP
+4625,192.168.2.21,10,Failed remote logon attempt
+4624,127.0.0.1,2,Local logon session

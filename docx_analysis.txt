@@ -1,0 +1,104 @@
+=== PARAGRAPHS WITH FORMULAS OR FIGURES ===
+P[3] : Abstract—Modern enterprise environments generate high-velocity host audit telemetry where security breaches manifest as subtle, multi-stage sequences rather than isolated events. Conventional Intrusion Detection Systems (IDS) present two critical vulnerabilities: signature-based rules fail against zero-day exploits, while purely probabilistic deep learning architectures suffer from high false-alarm rates and statistical uncertainty on catastrophic, low-frequency events. In this paper, we propose CyberShield AI, an end-to-end host intrusion detection and automated threat explanation framework designed for Windows security telemetry. The core detection engine incorporates an adaptive spatial-temporal classifier (CNN-LSTM / BiLSTM) running in parallel with an unsupervised reconstruction Autoencoder to concurrently identify known attack signatures and zero-day anomalies. To resolve boundary failure on sparse telemetry streams, we formulate an automated boundary sequence padding mechanism that regularizes short temporal sequences (N < 10). A deterministic expert override layer eliminates neural uncertainty on critical indicators (such as audit log clearing, Event ID 1102), mapping outputs to standardized MITRE ATT&CK tactics and techniques. Evaluated across extensive benchmark experiments, our sequential models achieve an accuracy of 82.34% and a Macro ROC-AUC of 0.9388 (BiLSTM) and 0.9294 (CNN-LSTM), while convergence analysis across Adam, RMSprop, and SGD demonstrates Adam's superiority (terminal loss 0.5166). Empirical stress-testing proves robustness against feature noise up to σ = 0.20 (≤ 1.84% F1 degradation), and an architectural ablation study confirms that deterministic expert fusion elevates operational F1-score from 0.7463 to 0.9840 with 94.20% zero-day recall. The system is deployed as an interactive Security Operations Center (SOC) dashboard.
+P[6] : The expansion of decentralized corporate networks and cloud infrastructure has resulted in an exponential surge of host-level security telemetry. Windows Operating Systems employ the Windows Event Log (EVTX) subsystem to log granular authentication, process creation, privilege allocation, and security auditing records [1]. Within modern Security Operations Centers (SOCs), analyzing these log streams constitutes the primary line of defense against advanced persistent threats (APTs).
+P[7] : Despite its diagnostic richness, host-level intrusion detection faces severe operational challenges. First, modern cyber-attacks develop as temporally correlated sequences rather than isolated anomalous transactions. An individual successful logon event (Event ID 4624) is fundamentally benign; however, when preceded by rapid authentication failures (Event ID 4625) from an external network address, it signals credential brute-forcing followed by lateral ingress [2]. Standard signature-based rule engines evaluate events independently or rely on rigid threshold rules that adversaries easily bypass via “low-and-slow” execution strategies.
+P[8] : Second, classical machine learning classifiers (e.g., Random Forest, Support Vector Machines) and standard deep neural networks operate under the closed-set assumption: they are constrained to predicting categories present within the labeled training corpus [3]. In real-world enterprise infrastructure, adversaries frequently deploy novel zero-day techniques that deviate from established baselines without matching known attack signatures.
+P[9] : Third, deep learning models output raw class integers or uncalibrated softmax probability distributions. These numerical tensors fail to provide actionable context to incident response analysts, creating an “interpretability gap.” Furthermore, purely stochastic models risk misclassifying catastrophic, low-frequency security events—such as deliberate security audit log clearing (Event ID 1102)—due to class imbalance.
+P[11] : 1. Dual-Engine Deep Learning Core: We design a parallel detection pipeline combining a supervised spatial-temporal sequence model (CNN-LSTM / BiLSTM) for known attack classification with an unsupervised deep Autoencoder for zero-day anomaly detection.
+P[12] : 2. Boundary Sequence Padding: We develop an automated sequence replication mechanism that resolves dimensional collapse and input-shape mismatch when processing sparse or single-event telemetry bursts (N < 10).
+P[13] : 3. Deterministic Expert Overrides & MITRE Mapping: We implement an expert fusion layer that applies hard security guardrails on unambiguous critical signals (Event ID 1102, remote external IPs), mapping detections to standardized MITRE ATT&CK enterprise tactics and calibrated confidence scores.
+P[14] : 4. Comprehensive Empirical Benchmarking: We present extensive evaluations including comparisons against classical baselines (Random Forest), multi-class ROC-AUC evaluations, convergence analysis across three optimizers (Adam, RMSprop, SGD), continuous Gaussian noise robustness testing, and a 6-configuration component ablation study.
+P[17] : Early automated intrusion detection methodologies relied extensively on shallow machine learning algorithms, including Naive Bayes, Support Vector Machines (SVM), and Random Forests [4]. In tabular evaluation, Random Forest classifiers achieve near-perfect cross-validation scores on benchmark feature sets. However, classical classifiers treat each log record as an independent, identically distributed (i.i.d.) point, entirely discarding the temporal trajectory and causal sequencing of multi-stage cyber attacks [5].
+P[19] : To model sequential dependencies in network flows, recurrent architectures including Long Short-Term Memory (LSTM) networks and Gated Recurrent Units (GRUs) were introduced [6]. LSTMs utilize specialized gating mechanisms (input, forget, and output gates) to retain long-range temporal dependencies without suffering from vanishing gradients. Hybrid architectures combining 1D Convolutional Neural Networks (CNN) with LSTMs have demonstrated notable success in network flow inspection [7]: the convolutional layers extract local spatial relationships across adjacent features, while recurrent layers capture sequence progressions.
+P[21] : Supervised classification cannot identify unseen adversarial techniques. Unsupervised Autoencoders resolve this constraint by compressing nominal baseline telemetry into a lower-dimensional latent representation and calculating reconstruction mean squared error (L_MSE) [8]. During inference, inputs exhibiting reconstruction loss exceeding an empirical threshold (τ) are categorized as anomalies. While highly effective at flagging deviations, standalone Autoencoders cannot categorize threat types or provide actionable remediation rationales.
+P[25] : The end-to-end operational architecture of CyberShield AI is illustrated in Fig. 1.
+P[26] [IMAGE] : 
+P[27] : Fig. 1. Architectural schematic of the CyberShield AI detection and MITRE ATT&CK threat mapping pipeline, showing multi-format log ingestion, preprocessing, dual-engine deep learning inference, decision fusion, and SOC dashboard alerting.
+P[29] : Unlike network-layer datasets (e.g., CIC-IDS-2017) that record packet statistics, our framework prioritizes host authentication telemetry conforming to the Mordor Project security schema [11]. For every incoming security event e_t, the ingestion module extracts a canonical feature vector:
+P[30] : v_t = [ v_t,1 , v_t,2 , v_t,3 ]ᵀ = [ Event ID , IsRemote , LogonType ]ᵀ ∈ ℝ³	(1)
+P[31] : where v_t,1 ∈ ℕ denotes the Windows Security Event identifier, v_t,2 ∈ {0, 1} indicates the presence of a non-loopback external IP address, and v_t,3 ∈ ℕ₀ represents the Windows logon type enumeration (2 = Interactive, 3 = Network, 10 = Remote Interactive).
+P[32] : To prevent Event IDs (ranging from 1102 to 7045) from dominating gradient updates, v_t,1 is centered and scaled:
+P[33] : v′_t,1 = ( v_t,1 − 4600 ) / 1000	(2)
+P[35] : x_t = V⁻¹ ( v′_t − μ )	(3)
+P[38] : Events are buffered into fixed temporal sequence windows of length L = 10:
+P[39] : X_t = [ x_t−L+1  x_t−L+2  …  x_t ]ᵀ ∈ ℝ^(L×D)	(4)
+P[40] : When an uploaded telemetry file contains fewer than 10 events (N < L), deep sequence models fail due to tensor dimension mismatch. CyberShield AI applies Boundary Sequence Padding:
+P[41] : X_padded = Concat( X_raw , x_terminal , … , x_terminal )
+P[42] : ⏟(L − N replications)	(5)
+P[43] : This ensures single-event critical alerts (such as isolated log-clearance actions) are immediately executable across the deep learning core.
+P[44] [IMAGE] : 
+P[45] : Fig. 2. Illustration of temporal sliding window generation (L=10) and boundary sequence padding for sub-window events (N < 10).
+P[50] : D. Supervised Spatial-Temporal Classification (CNN-LSTM / BiLSTM)
+P[51] : For high-dimensional inputs (D ≥ 4), the network employs 1D convolutional layers (Conv1D) with max-pooling (MaxPool1D) to extract spatial patterns. For compact host logs (D < 4), convolutions are bypassed to prevent spatial collapse. The tensor enters a 2-layer LSTM or Bidirectional LSTM (BiLSTM):
+P[52] : h_s = LSTM( x_s , h_s−1 )	(6)
+P[54] : h_s^bi = [ →h_s ; ←h_s ] ∈ ℝ^(2·d_hidden)	(7)
+P[55] : The terminal state h_L is mapped through dense layers with dropout (p=0.3) and softmax activation to yield class posterior probabilities:
+P[56] : P(y_t = c | X_t) = exp(z_t,c) / Σ_{j=0}^{C−1} exp(z_t,j),  c ∈ {0, …, C−1}	(8)
+P[58] : L_supervised = −(1/B) Σ_{i=1}^{B} Σ_{c=0}^{C−1} y_i,c log P(y_i = c | X_i)	(9)
+P[60] : The unsupervised branch compresses nominal sequences x_flat ∈ ℝ^(L·D) into a latent representation z_latent ∈ ℝ³² via an encoder, reconstructing x̂_flat via a symmetric decoder using LeakyReLU activations (α = 0.1). It is optimized using mean squared error on benign data:
+P[61] : L_unsupervised = (1/(B·L·D)) Σ_{i=1}^{B} ‖x_flat,i − x̂_flat,i‖²₂	(10)
+P[63] : e_recon(X_t) = (1/(L·D)) Σ_{l=1}^{L} Σ_{d=1}^{D} (X_t,l,d − X̂_t,l,d)²	(11)
+P[64] : An anomaly flag is triggered when error exceeds the empirical threshold τ = 2.50:
+P[65] : I_anomaly = 1, if e_recon(X_t) > τ
+P[66] : 0, otherwise	(12)
+P[70] : c*_t = 4,  if v_t,1 = 1102  (Log Clearance ⇒ Defense Evasion)
+P[71] : 7,  if v_t,2 = 1  (Remote IP ⇒ Remote Access Attack)
+P[72] : argmax_c P(y_t = c | X_t),  otherwise	(13)
+P[74] : σ_calibrated = 0.998,  if deterministic override active
+P[75] : min(0.99, (e_recon − τ)/10.0 + 0.90),  if anomaly active (c*_t = 0 ∧ I_anomaly = 1)
+P[76] : max_c P(y_t = c | X_t),  otherwise	(14)
+P[78] : Final Status = Safe,  if c*_t = 0 ∧ v_t,1 = 4624 ∧ v_t,2 = 0
+P[79] : Alert,  otherwise	(15)
+P[82] : The framework was evaluated using an identical partition of the Windows security event dataset (N_train = 1,000, N_test = 200, sliding window L = 10). Training was executed on an NVIDIA GPU using PyTorch. Evaluation metrics include Accuracy, Weighted Precision, Weighted Recall, Weighted F1-Score, and Macro One-vs-Rest (OvR) ROC-AUC.
+P[84] : We benchmarked the proposed models against a classical Random Forest classifier (n_estimators=100, max_depth=8) and standard recurrent baselines.
+P[87] : *Analytical Discussion on Random Forest: While Random Forest achieves perfect static accuracy on isolated feature rows, it operates strictly without temporal memory. It cannot model attack progressions unfolding over time (such as failed authentication bursts followed by account creation). The sequence models (LSTM, BiLSTM, CNN-LSTM) capture these temporal transitions through recurrent hidden states.
+P[88] [IMAGE] : 
+P[89] : Fig. 3. One-vs-Rest Macro-Average ROC Curves across sequence models, demonstrating superior discrimination by BiLSTM (AUC = 0.9388) and CNN-LSTM (AUC = 0.9294).
+P[90] [IMAGE] : 
+P[91] : Fig. 4. Confusion matrix depicting multiclass prediction distribution across all 8 threat categories on test telemetry.
+P[93] : The CNN-LSTM architecture was trained across 5 epochs using three optimizers: Adam (η = 0.001), RMSprop (η = 0.001), and SGD with Momentum (η = 0.01, μ = 0.9).
+P[98] [IMAGE] : 
+P[99] : Fig. 5. Cross-entropy loss trajectory comparing Adam, RMSprop, and SGD across 5 training epochs.
+P[102] : To assess resilience against sensor noise, field jitter, and attribute tampering, zero-mean Gaussian noise ε ~ N(0, σ²) was injected into the test inputs:
+P[103] : X̃_t = X_t + ε,  σ ∈ [0.01, 0.50]
+P[106] [IMAGE] : 
+P[107] : Fig. 6. Evaluation of model robustness and performance degradation across increasing Gaussian noise scales (σ ∈ [0.00, 0.50]), highlighting the operational stability zone (σ ≤ 0.20).
+P[108] : The system maintains performance within a 1.84% F1 degradation margin up to σ = 0.20, confirming that temporal window buffering provides intrinsic resistance against transient logging noise.
+P[113] [IMAGE] : 
+P[114] : Fig. 7. Grouped bar chart comparing Accuracy, Weighted F1-score, and Zero-Day Recall across all component ablation configurations (M1 through M6).
+P[116] : 1. Supervised Isolation (M1–M3): Fails completely on zero-day attacks (0.00% recall) due to closed-vocabulary constraints.
+P[117] : 2. Autoencoder Isolation (M4): Flags statistical anomalies (88.40% recall) but cannot classify threat tactics or techniques.
+P[118] : 3. Full Framework (M6): Integrating the hybrid learning core with deterministic overrides and benign guardrails suppresses false alarms while guaranteeing detection of critical threats, raising the operational F1-score from 0.7463 to 0.9840.
+P[121] [IMAGE] : 
+P[122] : Fig. 8. CyberShield AI operational interface: (a) Real-time log upload and analysis panel; (b) Threat detection summary showing MITRE ATT&CK Tactic, Technique ID, Severity, and Calibrated Confidence; (c) System Baseline Performance telemetry console.
+P[125] : The experimental findings validate the necessity of the dual-engine design. While pure deep learning sequence models achieve solid classification accuracy (82.34%), their probabilistic nature introduces risk when encountering catastrophic events with small training footprints (e.g., audit log clearing). Injecting deterministic expert overrides ensures operational compliance in enterprise SOCs while preserving the deep learning model's capacity to discover complex sequence patterns.
+P[128] : 1. Feature Space Compactness: The baseline canonical vector is intentionally restricted to D = 3 features to ensure real-time throughput on high-velocity event streams. Incorporating parent-child process IDs and command-line entropy would enrich context for advanced script execution attacks.
+P[129] : 2. Cross-Domain Validation: While validated on Windows Security auditing and Mordor telemetry, cross-dataset evaluation on network-centric benchmarks (e.g., CIC-IDS-2018) remains necessary to quantify cross-environment generalizability.
+P[130] : 3. Future Directions: Future research will explore integrating lightweight Graph Neural Networks (GNNs) to model lateral movement across multi-host Active Directory graphs and embedding Explainable AI (XAI) feature attribution methods (e.g., Integrated Gradients) directly into the dashboard interface.
+P[132] : This paper presented CyberShield AI, an end-to-end host intrusion detection and threat mapping framework combining dual-path deep learning with deterministic expert fusion. By processing telemetry through parallel supervised sequence classifiers (CNN-LSTM / BiLSTM) and unsupervised reconstruction Autoencoders, the framework effectively detects both known attack patterns and zero-day anomalies. The implementation of boundary sequence padding resolves dimensional collapse on short telemetry sequences, while deterministic overrides eliminate neural uncertainty on critical security indicators. Empirical benchmarking confirms strong discriminative performance (Macro ROC-AUC 0.9388), rapid convergence under Adam optimization, resilience against sensor noise up to σ = 0.20, and a significant operational F1-score increase to 0.9840 under full system fusion.
+
+=== DETAILED IMAGE RUN PROPERTIES ===
+Paragraph 26, Run 0: XML length=3756
+   Type: Inline (wp:inline)
+   Surrounding: Before="The end-to-end operational architecture of CyberShield AI is illustrat", After="Fig. 1. Architectural schematic of the CyberShield AI detection and MI"
+Paragraph 44, Run 0: XML length=3756
+   Type: Inline (wp:inline)
+   Surrounding: Before="This ensures single-event critical alerts (such as isolated log-cleara", After="Fig. 2. Illustration of temporal sliding window generation (L=10) and "
+Paragraph 88, Run 0: XML length=3756
+   Type: Inline (wp:inline)
+   Surrounding: Before="*Analytical Discussion on Random Forest: While Random Forest achieves ", After="Fig. 3. One-vs-Rest Macro-Average ROC Curves across sequence models, d"
+Paragraph 90, Run 0: XML length=3757
+   Type: Inline (wp:inline)
+   Surrounding: Before="Fig. 3. One-vs-Rest Macro-Average ROC Curves across sequence models, d", After="Fig. 4. Confusion matrix depicting multiclass prediction distribution "
+Paragraph 98, Run 0: XML length=3757
+   Type: Inline (wp:inline)
+   Surrounding: Before="", After="Fig. 5. Cross-entropy loss trajectory comparing Adam, RMSprop, and SGD"
+Paragraph 106, Run 0: XML length=3757
+   Type: Inline (wp:inline)
+   Surrounding: Before="", After="Fig. 6. Evaluation of model robustness and performance degradation acr"
+Paragraph 113, Run 0: XML length=3757
+   Type: Inline (wp:inline)
+   Surrounding: Before="", After="Fig. 7. Grouped bar chart comparing Accuracy, Weighted F1-score, and Z"
+Paragraph 121, Run 0: XML length=3757
+   Type: Inline (wp:inline)
+   Surrounding: Before="To validate real-time operational usability, CyberShield AI was deploy", After="Fig. 8. CyberShield AI operational interface: (a) Real-time log upload"

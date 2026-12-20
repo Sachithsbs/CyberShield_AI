@@ -1,0 +1,76 @@
+<Events>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-a5ba-3e3b0328c30d}" />
+      <EventID>4624</EventID>
+      <TimeCreated SystemTime="2026-04-23T08:10:00Z" />
+      <Channel>Security</Channel>
+      <Computer>DESKTOP-LAB01</Computer>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">Employee01</Data>
+      <Data Name="LogonType">2</Data>
+      <Data Name="IpAddress">-</Data>
+    </EventData>
+  </Event>
+
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-a5ba-3e3b0328c30d}" />
+      <EventID>4688</EventID>
+      <TimeCreated SystemTime="2026-04-23T08:11:24Z" />
+      <Channel>Security</Channel>
+      <Computer>DESKTOP-LAB01</Computer>
+    </System>
+    <EventData>
+      <Data Name="NewProcessName">C:\\Windows\\explorer.exe</Data>
+      <Data Name="ParentProcessName">C:\\Windows\\System32\\userinit.exe</Data>
+    </EventData>
+  </Event>
+
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-a5ba-3e3b0328c30d}" />
+      <EventID>5156</EventID>
+      <TimeCreated SystemTime="2026-04-23T08:14:02Z" />
+      <Channel>Security</Channel>
+      <Computer>DESKTOP-LAB01</Computer>
+    </System>
+    <EventData>
+      <Data Name="Application">C:\\Program Files\\Browser\\browser.exe</Data>
+      <Data Name="SourceAddress">192.168.1.24</Data>
+      <Data Name="DestAddress">172.217.160.142</Data>
+      <Data Name="DestPort">443</Data>
+    </EventData>
+  </Event>
+
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-a5ba-3e3b0328c30d}" />
+      <EventID>4634</EventID>
+      <TimeCreated SystemTime="2026-04-23T08:32:10Z" />
+      <Channel>Security</Channel>
+      <Computer>DESKTOP-LAB01</Computer>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">Employee01</Data>
+      <Data Name="LogonType">2</Data>
+      <Data Name="IpAddress">-</Data>
+    </EventData>
+  </Event>
+
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-a5ba-3e3b0328c30d}" />
+      <EventID>4663</EventID>
+      <TimeCreated SystemTime="2026-04-23T08:35:47Z" />
+      <Channel>Security</Channel>
+      <Computer>DESKTOP-LAB01</Computer>
+    </System>
+    <EventData>
+      <Data Name="ObjectName">C:\\Users\\Employee01\\Documents\\report.docx</Data>
+      <Data Name="AccessMask">0x120089</Data>
+      <Data Name="ProcessName">C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE</Data>
+    </EventData>
+  </Event>
+</Events>

@@ -1,0 +1,35 @@
+<svg width="560" height="420" viewBox="0 0 560 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="560" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B2E34" />
+      <stop offset="1" stop-color="#12484F" />
+    </linearGradient>
+    <linearGradient id="shield" x1="176" y1="74" x2="384" y2="328" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#47D9C7" />
+      <stop offset="1" stop-color="#1EAE9D" />
+    </linearGradient>
+    <linearGradient id="pulse" x1="280" y1="116" x2="280" y2="304" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#89F5E6" stop-opacity="0.9" />
+      <stop offset="1" stop-color="#89F5E6" stop-opacity="0.1" />
+    </linearGradient>
+  </defs>
+
+  <rect x="12" y="12" width="536" height="396" rx="28" fill="url(#bg)" stroke="#2A6E72" stroke-opacity="0.6" />
+
+  <circle cx="110" cy="102" r="6" fill="#61E7D7" fill-opacity="0.6" />
+  <circle cx="456" cy="80" r="8" fill="#61E7D7" fill-opacity="0.5" />
+  <circle cx="478" cy="318" r="10" fill="#61E7D7" fill-opacity="0.35" />
+  <circle cx="94" cy="320" r="7" fill="#61E7D7" fill-opacity="0.5" />
+
+  <path d="M280 62L389 106V188C389 255 344 317 280 348C216 317 171 255 171 188V106L280 62Z" fill="url(#shield)" stroke="#9FFDEF" stroke-opacity="0.55" stroke-width="3" />
+
+  <path d="M280 103L350 132V186C350 233 321 276 280 302C239 276 210 233 210 186V132L280 103Z" fill="#0E3035" stroke="#6EF0DE" stroke-opacity="0.5" />
+
+  <path d="M244 206L268 230L318 178" stroke="url(#pulse)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+
+  <path d="M76 170C120 170 130 154 164 154" stroke="#66EAD9" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" />
+  <path d="M396 262C434 262 458 282 502 282" stroke="#66EAD9" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" />
+
+  <rect x="46" y="50" width="126" height="20" rx="10" fill="#1A535B" />
+  <rect x="388" y="352" width="132" height="20" rx="10" fill="#1A535B" />
+</svg>

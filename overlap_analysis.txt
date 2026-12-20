@@ -1,0 +1,82 @@
+--- TABLES ---
+Table 0: 1 rows x 2 cols
+   Header: 1st Sachith B S
+Dept. of Computer Science and Engi
+Table 1: 9 rows x 6 cols
+   Header: Severity
+Table 2: 5 rows x 7 cols
+   Header: Model Architecture
+Table 3: 6 rows x 4 cols
+   Header: Epoch
+Table 4: 4 rows x 6 cols
+   Header: Optimizer
+Table 5: 7 rows x 5 cols
+   Header: Perturbation (σ)
+Table 6: 7 rows x 9 cols
+   Header: Config
+
+--- IMAGE CONTAINING PARAGRAPHS ---
+P[26]: Has Image
+   Alignment: CENTER (1)
+   SpaceBefore: 50800
+   SpaceAfter: 0
+   LineSpacing: None
+   P[25] (Before): The end-to-end operational architecture of CyberShield AI is
+   P[27] (After): Fig. 1. Architectural schematic of the CyberShield AI detect
+--------------------------------------------------
+P[44]: Has Image
+   Alignment: CENTER (1)
+   SpaceBefore: 50800
+   SpaceAfter: 0
+   LineSpacing: None
+   P[43] (Before): This ensures single-event critical alerts (such as isolated 
+   P[45] (After): Fig. 2. Illustration of temporal sliding window generation (
+--------------------------------------------------
+P[88]: Has Image
+   Alignment: CENTER (1)
+   SpaceBefore: 50800
+   SpaceAfter: 0
+   LineSpacing: None
+   P[87] (Before): *Analytical Discussion on Random Forest: While Random Forest
+   P[89] (After): Fig. 3. One-vs-Rest Macro-Average ROC Curves across sequence
+--------------------------------------------------
+P[90]: Has Image
+   Alignment: CENTER (1)
+   SpaceBefore: 50800
+   SpaceAfter: 0
+   LineSpacing: None
+   P[89] (Before): Fig. 3. One-vs-Rest Macro-Average ROC Curves across sequence
+   P[91] (After): Fig. 4. Confusion matrix depicting multiclass prediction dis
+--------------------------------------------------
+P[98]: Has Image
+   Alignment: CENTER (1)
+   SpaceBefore: 50800
+   SpaceAfter: 0
+   LineSpacing: None
+   P[97] (Before): 
+   P[99] (After): Fig. 5. Cross-entropy loss trajectory comparing Adam, RMSpro
+--------------------------------------------------
+P[106]: Has Image
+   Alignment: CENTER (1)
+   SpaceBefore: 50800
+   SpaceAfter: 0
+   LineSpacing: None
+   P[105] (Before): 
+   P[107] (After): Fig. 6. Evaluation of model robustness and performance degra
+--------------------------------------------------
+P[113]: Has Image
+   Alignment: CENTER (1)
+   SpaceBefore: 50800
+   SpaceAfter: 0
+   LineSpacing: None
+   P[112] (Before): 
+   P[114] (After): Fig. 7. Grouped bar chart comparing Accuracy, Weighted F1-sc
+--------------------------------------------------
+P[121]: Has Image
+   Alignment: CENTER (1)
+   SpaceBefore: 50800
+   SpaceAfter: 0
+   LineSpacing: None
+   P[120] (Before): To validate real-time operational usability, CyberShield AI 
+   P[122] (After): Fig. 8. CyberShield AI operational interface: (a) Real-time 
+--------------------------------------------------

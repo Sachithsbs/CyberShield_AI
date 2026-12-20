@@ -1,0 +1,16 @@
+<Events>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Eventlog" Guid="{fc8fe4e5-9489-4a12-9c98-1c443520e501}" />
+      <EventID>1102</EventID>
+      <TimeCreated SystemTime="2026-04-10T11:45:00Z" />
+      <Channel>Security</Channel>
+      <Computer>DESKTOP-SHIELD</Computer>
+    </System>
+    <EventData>
+      <Data Name="SubjectUserName">Intruder_Admin</Data>
+      <Data Name="SubjectDomainName">WORKGROUP</Data>
+      <Data Name="SubjectLogonId">0x3e7</Data>
+    </EventData>
+  </Event>
+</Events>

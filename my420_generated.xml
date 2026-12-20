@@ -1,0 +1,14 @@
+<Events>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <EventID>4624</EventID>
+      <TimeCreated SystemTime="2026-07-23T09:48:26Z" />
+      <Channel>Security</Channel>
+      <Computer>UPLOADED-EVTX</Computer>
+    </System>
+    <EventData>
+      <Data Name="LogonType">3</Data>
+      <Data Name="IpAddress">192.168.2.21</Data>
+    </EventData>
+  </Event>
+</Events>

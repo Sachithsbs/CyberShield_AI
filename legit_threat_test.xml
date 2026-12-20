@@ -1,0 +1,16 @@
+<Events>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-a5ba-3e3b0328c30d}" />
+      <EventID>4624</EventID>
+      <TimeCreated SystemTime="2026-04-10T08:30:00Z" />
+      <Channel>Security</Channel>
+      <Computer>DESKTOP-ABC123</Computer>
+    </System>
+    <EventData>
+      <Data Name="TargetUserName">Administrator</Data>
+      <Data Name="LogonType">10</Data>
+      <Data Name="IpAddress">192.168.2.21</Data>
+    </EventData>
+  </Event>
+</Events>
